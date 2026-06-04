@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://cikxyk5fllrp0"]
+
+[ext_resource type="Script" uid="uid://dptrgrhtlwph7" path="res://scenes/characters/cow/cow.gd" id="1_j7g5r"]
+[ext_resource type="Texture2D" uid="uid://bflrub1au5elj" path="res://assets/game/characters/free_cow_sprites.png" id="2_4jynl"]
+[ext_resource type="Script" uid="uid://cxcf7j66edaf1" path="res://scripts/state_machine/node_state_machine.gd" id="3_cgos1"]
+[ext_resource type="Script" uid="uid://pj5daxbstpw4" path="res://scenes/characters/npc_states/idle_state.gd" id="4_j7g5r"]
+[ext_resource type="Script" uid="uid://bcrk84sk4aey0" path="res://scenes/characters/npc_states/walk_state.gd" id="5_4jynl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_06goa"]
+atlas = ExtResource("2_4jynl")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiluf"]
+atlas = ExtResource("2_4jynl")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xr6fj"]
+atlas = ExtResource("2_4jynl")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7g5r"]
+atlas = ExtResource("2_4jynl")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jynl"]
+atlas = ExtResource("2_4jynl")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mrnki"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_06goa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiluf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xr6fj")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7g5r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jynl")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_utx8u"]
+size = Vector2(21, 11)
+
+[node name="Cow" type="CharacterBody2D" unique_id=1044901875]
+collision_layer = 64
+script = ExtResource("1_j7g5r")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1984608917]
+position = Vector2(0, -13)
+sprite_frames = SubResource("SpriteFrames_mrnki")
+animation = &"walk"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2045833709]
+position = Vector2(0.5, -7.5)
+shape = SubResource("RectangleShape2D_utx8u")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=493297366]
+path_desired_distance = 10.0
+navigation_layers = 2
+avoidance_enabled = true
+debug_enabled = true
+debug_path_custom_color = Color(0.5954945, 0.08038064, 4.813075e-08, 1)
+
+[node name="StateMachine" type="Node" parent="." unique_id=577292198 node_paths=PackedStringArray("initial_node_state")]
+script = ExtResource("3_cgos1")
+initial_node_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1352292618 node_paths=PackedStringArray("character", "animated_sprite_2d")]
+script = ExtResource("4_j7g5r")
+character = NodePath("../..")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=879953170 node_paths=PackedStringArray("character", "animated_sprite_2d", "navigation_agent_2d")]
+script = ExtResource("5_4jynl")
+character = NodePath("../..")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+navigation_agent_2d = NodePath("../../NavigationAgent2D")

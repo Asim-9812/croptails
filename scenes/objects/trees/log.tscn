@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://o0kyr4au5hya"]
+
+[ext_resource type="Texture2D" uid="uid://c7ij3cd4cbxaq" path="res://assets/game/objects/Basic_Grass_Biom_things.png" id="1_bcctm"]
+[ext_resource type="PackedScene" uid="uid://h5085e45fu6" path="res://scenes/components/collectible_component.tscn" id="2_e2a05"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2a05"]
+atlas = ExtResource("1_bcctm")
+region = Rect2(80, 32, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e2a05"]
+size = Vector2(14, 7)
+
+[node name="Log" type="Sprite2D" unique_id=524397042]
+position = Vector2(0, -4)
+texture = SubResource("AtlasTexture_e2a05")
+
+[node name="CollectibleComponent" parent="." unique_id=346350473 instance=ExtResource("2_e2a05")]
+collectible_name = "log"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectibleComponent" unique_id=1930349726]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_e2a05")
+debug_color = Color(0.27855486, 0.6246323, 0.28089547, 0.41960785)

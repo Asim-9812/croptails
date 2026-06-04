@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bufiaxtomilry"]
+
+[ext_resource type="Shader" uid="uid://cpdqgvmikfp7c" path="res://scenes/objects/trees/tree_shader.gdshader" id="1_3bljl"]
+[ext_resource type="Texture2D" uid="uid://c7ij3cd4cbxaq" path="res://assets/game/objects/Basic_Grass_Biom_things.png" id="1_hd616"]
+[ext_resource type="Script" uid="uid://b2uphjf4p0b61" path="res://scenes/objects/trees/big_tree.gd" id="2_3bljl"]
+[ext_resource type="PackedScene" uid="uid://nlscjqcms03m" path="res://scenes/components/hurt_component.tscn" id="2_q7tvr"]
+[ext_resource type="PackedScene" uid="uid://b2xdyml6p4wip" path="res://scenes/components/damage_component.tscn" id="3_3bljl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_34cw3"]
+resource_local_to_scene = true
+shader = ExtResource("1_3bljl")
+shader_parameter/shake_intensity = 0.0
+shader_parameter/shake_speed = 20.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_34cw3"]
+atlas = ExtResource("1_hd616")
+region = Rect2(16, 0, 32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0us06"]
+radius = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ljuj"]
+size = Vector2(10, 12)
+
+[node name="BigTree" type="Sprite2D" unique_id=310198475]
+material = SubResource("ShaderMaterial_34cw3")
+texture = SubResource("AtlasTexture_34cw3")
+script = ExtResource("2_3bljl")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1882160774]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=266222237]
+position = Vector2(0, 9)
+shape = SubResource("CircleShape2D_0us06")
+
+[node name="HurtComponent" parent="." unique_id=525473076 instance=ExtResource("2_q7tvr")]
+tool = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtComponent" unique_id=1248017656]
+position = Vector2(0, 9)
+shape = SubResource("RectangleShape2D_4ljuj")
+debug_color = Color(0.827204, 0.38139075, 0.29903916, 0.41960785)
+
+[node name="DamageComponent" parent="." unique_id=976165804 instance=ExtResource("3_3bljl")]
+maximum_damage = 5
